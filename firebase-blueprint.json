@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted HR super admin role document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Verified email address." },
+        "displayName": { "type": "string", "description": "Display name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "ManagerRequest": {
+      "title": "ManagerRequest",
+      "description": "Department manager registration request, approval status, and granted permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "fullName": { "type": "string", "description": "Manager full name." },
+        "email": { "type": "string", "description": "Manager email address (PII)." },
+        "branchName": { "type": "string", "description": "Assigned restaurant branch." },
+        "departmentName": { "type": "string", "description": "Assigned department." },
+        "notes": { "type": "string", "description": "Optional registration notes." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"], "description": "Approval workflow status." },
+        "permissions": { "type": "array", "description": "Bounded list of granted HR permission keys." },
+        "rejectionReason": { "type": "string", "description": "Optional reason when rejected by HR Admin." },
+        "reviewedBy": { "type": "string", "description": "Optional UID of reviewing HR Admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["uid", "fullName", "email", "branchName", "departmentName", "status", "permissions", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Restaurant employee record scoped to branch and department.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Employee full name." },
+        "jobTitle": { "type": "string", "description": "Employee job role/title." },
+        "branchName": { "type": "string", "description": "Branch name." },
+        "departmentName": { "type": "string", "description": "Department name." },
+        "phone": { "type": "string", "description": "Optional contact phone number." },
+        "monthlySalary": { "type": "number", "description": "Monthly salary in SAR." },
+        "status": { "type": "string", "enum": ["ACTIVE", "ON_LEAVE", "INACTIVE"], "description": "Employment status." },
+        "ownerUid": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "authorizedUids": { "type": "array", "description": "Denormalized authorized manager/creator UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["fullName", "jobTitle", "branchName", "departmentName", "monthlySalary", "status", "ownerUid", "authorizedUids", "createdAt", "updatedAt"]
+    },
+    "HrRecord": {
+      "title": "HrRecord",
+      "description": "Attendance log, leave request, overtime, or advance record.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string", "description": "Referenced employee document ID." },
+        "employeeName": { "type": "string", "description": "Employee display name." },
+        "branchName": { "type": "string", "description": "Branch name." },
+        "departmentName": { "type": "string", "description": "Department name." },
+        "recordType": {
+          "type": "string",
+          "enum": ["ATTENDANCE_PRESENT", "ATTENDANCE_ABSENT", "ATTENDANCE_LATE", "LEAVE_REQUEST", "OVERTIME", "ADVANCE"],
+          "description": "HR record category."
+        },
+        "notes": { "type": "string", "description": "Optional record notes." },
+        "dateLabel": { "type": "string", "description": "Date label (YYYY-MM-DD)." },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"], "description": "Approval status." },
+        "ownerUid": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "authorizedUids": { "type": "array", "description": "Denormalized authorized manager/creator UIDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["employeeId", "employeeName", "branchName", "departmentName", "recordType", "dateLabel", "status", "ownerUid", "authorizedUids", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted HR super admin role documents."
+    },
+    "/manager_requests/{userUid}": {
+      "schema": { "$ref": "#/entities/ManagerRequest" },
+      "description": "Department manager registration requests and assigned permissions."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Employees across Al Mathaq Al Yamani branches and departments."
+    },
+    "/hr_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HrRecord" },
+      "description": "Attendance logs and leave/overtime/advance HR requests."
+    }
+  }
+}

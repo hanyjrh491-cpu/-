@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">المذاق اليمني</string>
+    <string name="brand_title">المذاق اليمني</string>
+    <string name="brand_subtitle_en">Al Mathaq Al Yamani</string>
+    <string name="company_legal_name">شركة مطاعم المذاق اليمني المحدودة</string>
+    <string name="hero_system_title">نظام إدارة الموارد البشرية السحابي</string>
+    <string name="hero_description">بوابة الإدارة السحابية المرتبطة بـ Firebase: يسجل مسؤول القسم حسابه ويرتفع الطلب لحظياً إلى إدارة الموارد البشرية للاعتماد وتحديد الصلاحيات.</string>
+    <string name="cloud_status_connected">متصل بالسحابة (مزامنة لحظية)</string>
+    <string name="cloud_status_disconnected">بانتظار تسجيل الدخول للمزامنة السحابية</string>
+    <string name="sign_in_google_button">تسجيل الدخول بحساب Google</string>
+    <string name="sign_out_button">خروج</string>
+    <string name="ai_fab_label">المساعد الذكي</string>
+    <string name="ai_fab_listening">جارٍ الاستماع...</string>
+</resources>

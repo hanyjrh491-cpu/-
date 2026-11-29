@@ -1,0 +1,6 @@
+{
+  "name": "المذاق اليمني",
+  "description": "نظام إدارة الموارد البشرية السحابي لشركة مطاعم المذاق اليمني المحدودة، لإدارة الفروع والأقسام وطلبات اعتماد المسؤولين والصلاحيات مع مساعد ذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
